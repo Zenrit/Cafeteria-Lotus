@@ -1,36 +1,54 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contacto - Lotus Rosse</title>
-<link rel="stylesheet" href="css/index.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto - Lotus Rosse</title>
+  <link rel="icon" href="img/coffe2.png">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Yeseva+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/index.css">
 </head>
 <body>
-<header>
-    <nav>
-        <h1 class="logo">☕ Lotus Rosse</h1>
-        <ul>
-            <li><a href="index.html">Inicio</a></li>
-                <li><a href="menu.html">Menú</a></li>
-                <li><a href="sucursales.html">Sucursales</a></li>
-                <li><a href="contacto.html">Contacto</a></li>
-        </ul>
+  <header class="cabecera">
+    <nav class="nav contenedor">
+      <a class="logo" href="index.html">
+        <img src="img/logo-header.png" alt="Logo de Lotus Rosse">
+        <span>Lotus Rosse</span>
+      </a>
+      <ul class="links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="menu.html">Menú</a></li>
+        <li><a href="sucursales.html">Sucursales</a></li>
+        <li><a href="contacto.html" class="activo">Contacto</a></li>
+        <li><a href="gestion.html">Gestión</a></li>
+      </ul>
+      <button class="boton-carrito" onclick="abrirCarrito()">🛒 Carrito <span id="cantidad-carrito">0</span></button>
     </nav>
-</header>
+  </header>
 
-<section class="contacto">
-    <h2>Contacto</h2>
-    <form action="https://formspree.io/f/mldpjvwz" method="POST">
-        <input type="text" name="nombre" placeholder="Tu nombre" required>
-        <input type="email" name="email" placeholder="Tu correo" required>
-        <textarea name="mensaje" placeholder="Escribe tu mensaje..." required></textarea>
-        <button type="submit">Enviar</button>
-    </form>
-</section>
+  <main class="contenedor">
+    <div class="encabezado-pagina">
+      <h1>Contacto</h1>
+      <p>Escribinos para consultas, reservas o encargos de tortas.</p>
+    </div>
 
-<footer>
-    <p>&copy; 2025 Cafetería Lotus Rosse</p>
-</footer>
+    <section class="seccion">
+      <form id="form-contacto" class="caja contacto" action="https://formspree.io/f/mldpjvwz" method="POST" novalidate>
+        <label>Nombre <input type="text" name="nombre"></label>
+        <label>Correo <input type="email" name="email"></label>
+        <label>Mensaje <textarea name="mensaje" rows="5"></textarea></label>
+        <p id="error-contacto" class="error"></p>
+        <button type="submit" class="boton boton-oscuro">Enviar mensaje</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>&copy; 2025 Cafetería Lotus Rosse - Todos los derechos reservados.</p>
+  </footer>
+
+  <script src="js/datos.js"></script>
+  <script src="js/carrito.js"></script>
+  <script src="js/contacto.js"></script>
 </body>
 </html>

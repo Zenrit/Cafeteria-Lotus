@@ -1,53 +1,68 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Menú - Lotus Rosse</title>
-    <link rel="stylesheet" href="css/index.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menú - Lotus Rosse</title>
+  <link rel="icon" href="img/coffe2.png">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Yeseva+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/index.css">
 </head>
 <body>
-    <header>
-        <nav>
-            <h1 class="logo">☕ Lotus Rosse</h1>
-            <ul>
-                <li><a href="index.html">Inicio</a></li>
-                <li><a href="menu.html">Menú</a></li>
-                <li><a href="sucursales.html">Sucursales</a></li>
-                <li><a href="contacto.html">Contacto</a></li>
-            </ul>
-        </nav>
-    </header>
+  <header class="cabecera">
+    <nav class="nav contenedor">
+      <a class="logo" href="index.html">
+        <img src="img/logo-header.png" alt="Logo de Lotus Rosse">
+        <span>Lotus Rosse</span>
+      </a>
+      <ul class="links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="menu.html" class="activo">Menú</a></li>
+        <li><a href="sucursales.html">Sucursales</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+        <li><a href="gestion.html">Gestión</a></li>
+      </ul>
+      <button class="boton-carrito" onclick="abrirCarrito()">🛒 Carrito <span id="cantidad-carrito">0</span></button>
+    </nav>
+  </header>
 
-    <section class="menu">
-        <h2>Nuestro Menú</h2>
-        <div class="categoria">
-            <h3>Bebidas</h3>
-            <div class="icono">
-                <a href="bebidas-frias.html"><img src="img/frias.png" alt="Bebidas frías"></a>
-                <p>Bebidas frías - desde $3000</p>
-            </div>
-            <div class="icono">
-                <a href="bebidas-calientes.html"><img src="img/calientes.png" alt="Bebidas calientes"></a>
-                <p>Bebidas calientes - desde $1500</p>
-            </div>
-        </div>
+  <main class="contenedor">
+    <div class="encabezado-pagina">
+      <h1>Nuestro menú</h1>
+      <p>Elegí una categoría o buscá lo que se te antoje.</p>
+    </div>
 
-        <div class="categoria">
-            <h3>Postres</h3>
-            <div class="icono">
-                <a href="postres-dulces.html"><img src="img/dulce.png" alt="Postres dulces"></a>
-                <p>Postres dulces - desde $2000</p>
-            </div>
-            <div class="icono">
-                <a href="postres-salados.html"><img src="img/salado.png" alt="Postres salados"></a>
-                <p>Postres salados - desde $1800</p>
-            </div>
-        </div>
+    <section class="seccion">
+      <div class="grilla">
+        <a class="tarjeta" href="bebidas-calientes.html"><h3>☕ Bebidas calientes</h3><p class="detalle">Cafés, tés y chocolate.</p></a>
+        <a class="tarjeta" href="bebidas-frias.html"><h3>🧊 Bebidas frías</h3><p class="detalle">Batidos, helados y frappés.</p></a>
+        <a class="tarjeta" href="postres-dulces.html"><h3>🍰 Postres dulces</h3><p class="detalle">Pastelería hecha a mano.</p></a>
+        <a class="tarjeta" href="postres-salados.html"><h3>🥪 Snacks salados</h3><p class="detalle">Medialunas, bagels y sanguches.</p></a>
+      </div>
     </section>
 
-    <footer>
-        <p>&copy; 2025 Cafetería Lotus Rosse</p>
-    </footer>
+    <section class="seccion" style="padding-top:0">
+      <h2>Todo el menú</h2>
+      <div class="filtros">
+        <input type="search" id="buscar" placeholder="Buscar, por ejemplo: frutilla" aria-label="Buscar en el menú">
+        <select id="filtro-categoria" aria-label="Filtrar por categoría">
+          <option value="todas">Todas las categorías</option>
+          <option value="bebidas-calientes">Bebidas calientes</option>
+          <option value="bebidas-frias">Bebidas frías</option>
+          <option value="postres-dulces">Postres dulces</option>
+          <option value="postres-salados">Snacks salados</option>
+        </select>
+      </div>
+      <div class="grilla" id="lista-productos"></div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>&copy; 2025 Cafetería Lotus Rosse - Todos los derechos reservados.</p>
+  </footer>
+
+  <script src="js/datos.js"></script>
+  <script src="js/carrito.js"></script>
+  <script src="js/menu.js"></script>
 </body>
 </html>

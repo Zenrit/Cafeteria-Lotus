@@ -1,67 +1,51 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bebidas calientes - Lotus Rosse</title>
-<link rel="stylesheet" href="css/index.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bebidas calientes - Lotus Rosse</title>
+  <link rel="icon" href="img/coffe2.png">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Yeseva+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/index.css">
 </head>
 <body>
-<header>
-    <nav>
-        <h1 class="logo">☕ Lotus Rosse</h1>
-        <ul>
-            <li><a href="index.html">Inicio</a></li>
-            <li><a href="menu.html">Menú</a></li>
-            <li><a href="sucursales.html">Sucursales</a></li>
-            <li><a href="contacto.html">Contacto</a></li>
-        </ul>
+  <header class="cabecera">
+    <nav class="nav contenedor">
+      <a class="logo" href="index.html">
+        <img src="img/logo-header.png" alt="Logo de Lotus Rosse">
+        <span>Lotus Rosse</span>
+      </a>
+      <ul class="links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="menu.html" class="activo">Menú</a></li>
+        <li><a href="sucursales.html">Sucursales</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+        <li><a href="gestion.html">Gestión</a></li>
+      </ul>
+      <button class="boton-carrito" onclick="abrirCarrito()">🛒 Carrito <span id="cantidad-carrito">0</span></button>
     </nav>
-</header>
+  </header>
 
-<section class="menu-detalle">
-    <h2>Bebidas calientes</h2>
-     <div class="item">
-        <img src="img/c1.png" alt="Americano">
-        <p><strong>Americano</strong> - $3000</p>
+  <main class="contenedor">
+    <div class="encabezado-pagina">
+      <h1>Bebidas calientes</h1>
+      <p>Cafés, tés y chocolate para abrigarse. <a href="menu.html">Ver todo el menú</a></p>
     </div>
-    <div class="item">
-        <img src="img/c2.png" alt="Matcha">
-        <p><strong>Matcha</strong> - $5000</p>
-    </div>
-    <div class="item">
-        <img src="img/c3.png" alt="Latte">
-        <p><strong>Latte</strong> - $3500</p>
-    </div>
-    <div class="item">
-        <img src="img/c4.png" alt="Cafe de Frutilla">
-        <p><strong>Café de Frutilla</strong> - $3800</p>
-    </div>
-    <div class="item">
-        <img src="img/c5.png" alt="Té de Frutilla">
-        <p><strong>Té de Frutilla</strong> - $2000</p>
-    </div>
-    <div class="item">
-        <img src="img/c6.png" alt="Té negro">
-        <p><strong>Té negro</strong> - $1500</p>
-    </div>
-    <div class="item">
-        <img src="img/c7.png" alt="Té verde">
-        <p><strong>Té verde</strong> - $1800</p>
-    </div>
-    <div class="item">
-        <img src="img/c8.png" alt="Chocolate">
-        <p><strong>Chocolate</strong> - $3000</p>
-    </div>
-    <div class="item">
-        <img src="img/c9.png" alt="Capuchino">
-        <p><strong>Capuchino</strong> - $4000</p>
-    </div>
-</section>
 
-<footer>
-    <p>&copy; 2025 Lotus Rosse</p>
-</footer>
+    <section class="seccion">
+      <div class="filtros">
+        <input type="search" id="buscar" placeholder="Buscar, por ejemplo: frutilla" aria-label="Buscar en el menú">
+      </div>
+      <div class="grilla" id="lista-productos" data-categoria="bebidas-calientes"></div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>&copy; 2025 Cafetería Lotus Rosse - Todos los derechos reservados.</p>
+  </footer>
+
+  <script src="js/datos.js"></script>
+  <script src="js/carrito.js"></script>
+  <script src="js/menu.js"></script>
 </body>
 </html>
-

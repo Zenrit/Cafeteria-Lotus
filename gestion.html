@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión - Lotus Rosse</title>
+  <link rel="icon" href="img/coffe2.png">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Yeseva+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+  <header class="cabecera">
+    <nav class="nav contenedor">
+      <a class="logo" href="index.html">
+        <img src="img/logo-header.png" alt="Logo de Lotus Rosse">
+        <span>Lotus Rosse</span>
+      </a>
+      <ul class="links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="menu.html">Menú</a></li>
+        <li><a href="sucursales.html">Sucursales</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+        <li><a href="gestion.html" class="activo">Gestión</a></li>
+      </ul>
+      <button class="boton-carrito" onclick="abrirCarrito()">🛒 Carrito <span id="cantidad-carrito">0</span></button>
+    </nav>
+  </header>
+
+  <main class="contenedor">
+    <div class="encabezado-pagina">
+      <h1>Gestión del menú</h1>
+      <p>Agregá, editá o eliminá productos. Los cambios se guardan en este navegador.</p>
+    </div>
+
+    <section class="seccion gestion">
+      <!-- Sirve para agregar y para editar -->
+      <form id="form-producto" class="caja" novalidate>
+        <h2 id="titulo-form">Nuevo producto</h2>
+        <label>Nombre <input type="text" name="nombre" maxlength="40"></label>
+        <label>Categoría
+          <select name="categoria" id="categoria">
+            <option value="">Elegí una categoría</option>
+          </select>
+        </label>
+        <label>Precio en pesos <input type="text" name="precio" inputmode="numeric" placeholder="Ej: 3500"></label>
+        <label>Descripción (opcional) <input type="text" name="descripcion" maxlength="100"></label>
+        <label>Imagen (opcional) <input type="text" name="imagen" placeholder="img/torta.png"></label>
+        <p id="error-producto" class="error"></p>
+        <button type="submit" id="boton-guardar" class="boton boton-oscuro">Agregar producto</button>
+        <button type="button" id="boton-cancelar" class="boton" hidden>Cancelar</button>
+      </form>
+
+      <!-- Tabla con los productos -->
+      <div>
+        <div class="barra">
+          <input type="search" id="buscar-gestion" placeholder="Buscar producto" aria-label="Buscar producto">
+          <select id="filtro-gestion" aria-label="Filtrar por categoría">
+            <option value="todas">Todas las categorías</option>
+          </select>
+        </div>
+        <div class="barra">
+          <span id="contador"></span>
+          <button type="button" id="boton-restaurar" class="boton boton-chico boton-rojo">Restaurar menú original</button>
+        </div>
+        <div class="tabla-caja">
+          <table>
+            <thead>
+              <tr><th>Producto</th><th>Categoría</th><th>Precio</th><th>Acciones</th></tr>
+            </thead>
+            <tbody id="tabla-productos"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" style="padding-top:0">
+      <h2>Pedidos recibidos</h2>
+      <div class="pedidos" id="lista-pedidos"></div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>&copy; 2025 Cafetería Lotus Rosse - Todos los derechos reservados.</p>
+  </footer>
+
+  <script src="js/datos.js"></script>
+  <script src="js/carrito.js"></script>
+  <script src="js/gestion.js"></script>
+</body>
+</html>

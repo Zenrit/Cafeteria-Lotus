@@ -1,60 +1,75 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sucursales - Lotus Rosse</title>
-<link rel="stylesheet" href="css/index.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sucursales - Lotus Rosse</title>
+  <link rel="icon" href="img/coffe2.png">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Yeseva+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/index.css">
 </head>
 <body>
-<header>
-    <nav>
-        <h1 class="logo">☕ Lotus Rosse</h1>
-        <ul>
-            <li><a href="index.html">Inicio</a></li>
-                <li><a href="menu.html">Menú</a></li>
-                <li><a href="sucursales.html">Sucursales</a></li>
-                <li><a href="contacto.html">Contacto</a></li>
-        </ul>
+  <header class="cabecera">
+    <nav class="nav contenedor">
+      <a class="logo" href="index.html">
+        <img src="img/logo-header.png" alt="Logo de Lotus Rosse">
+        <span>Lotus Rosse</span>
+      </a>
+      <ul class="links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="menu.html">Menú</a></li>
+        <li><a href="sucursales.html" class="activo">Sucursales</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+        <li><a href="gestion.html">Gestión</a></li>
+      </ul>
+      <button class="boton-carrito" onclick="abrirCarrito()">🛒 Carrito <span id="cantidad-carrito">0</span></button>
     </nav>
-</header>
+  </header>
 
-<section class="sucursales">
-    <h2>Nuestras Sucursales</h2>
+  <main class="contenedor">
+    <div class="encabezado-pagina">
+      <h1>Nuestras sucursales</h1>
+      <p>Elegí la que te quede más cerca.</p>
+    </div>
+    <section class="seccion">
+      <div class="grilla">
+        <article class="tarjeta sucursal">
+          <div class="foto"><img src="img/l1.png" alt="Sucursal Libertad" onerror="this.outerHTML='<span class=emoji>🪷</span>'"></div>
+          <h3>Libertad</h3>
+          <p>Panamá 2553</p>
+          <p><a href="tel:1168737112">1168737112</a></p>
+          <p class="detalle">Lunes a viernes de 8 a 20 hs</p>
+        </article>
+        <article class="tarjeta sucursal">
+          <div class="foto"><img src="img/l2.png" alt="Sucursal Quilmes" onerror="this.outerHTML='<span class=emoji>🪷</span>'"></div>
+          <h3>Quilmes</h3>
+          <p>Onelli 6716</p>
+          <p><a href="tel:178517329">178517329</a></p>
+          <p class="detalle">Martes a sábado de 8 a 20 hs</p>
+        </article>
+        <article class="tarjeta sucursal">
+          <div class="foto"><img src="img/l3.png" alt="Sucursal Morón" onerror="this.outerHTML='<span class=emoji>🪷</span>'"></div>
+          <h3>Morón</h3>
+          <p>Uruguay 503</p>
+          <p><a href="tel:1134326256">1134326256</a></p>
+          <p class="detalle">Lunes a sábado de 9 a 20 hs</p>
+        </article>
+        <article class="tarjeta sucursal">
+          <div class="foto"><img src="img/l4.png" alt="Sucursal San Antonio de Padua" onerror="this.outerHTML='<span class=emoji>🪷</span>'"></div>
+          <h3>San Antonio de Padua</h3>
+          <p>Areco 384</p>
+          <p><a href="tel:1126995325">1126995325</a></p>
+          <p class="detalle">Lunes a viernes de 10 a 18 hs</p>
+        </article>
+      </div>
+    </section>
+  </main>
 
-    <div class="ite">
-                <img src="img/l1.png" alt="local 1"></a>
-                <p>Dirección: Panamá 2553</p>
-                <p>Libertad, Buenos Aires</p>
-                <p>Teléfono: 1168737112</p>
-                <p>Horarios: Lunes a Viernes de 8hs a 20hs</p>
-    </div>
-    <div class="ite">
-                <img src="img/l2.png" alt="local 2"></a>
-                <p>Dirección: Onelli 6716</p>
-                <p>Quilmes, Buenos Aires</p>
-                <p>Teléfono: 178517329</p>
-                <p>Horarios: Martes a Sábado de 8hs a 20hs</p>
-    </div>
-    <div class="ite">
-                <img src="img/l3.png" alt="local 3"></a>
-                <p>Dirección: Uruguay 503</p>
-                <p>Morón, Buenos Aires</p>
-                <p>Teléfono: 1134326256</p>
-                <p>Horarios: Lunes a Sábado de 9hs a 20hs</p>
-    </div>
-    <div class="ite">
-                <img src="img/l4.png" alt="local 4"></a>
-                <p>Dirección: Areco 384</p>
-                <p>San Antonio de Padua</p>
-                <p>Teléfono: 1126995325</p>
-                <p>Horarios: Lunes a Viernes de 10hs a 18hs</p>
-    </div>
-</section>
+  <footer class="pie">
+    <p>&copy; 2025 Cafetería Lotus Rosse - Todos los derechos reservados.</p>
+  </footer>
 
-<footer>
-    <p>&copy; 2025 Cafetería Lotus Rosse</p>
-</footer>
+  <script src="js/datos.js"></script>
+  <script src="js/carrito.js"></script>
 </body>
 </html>
-
