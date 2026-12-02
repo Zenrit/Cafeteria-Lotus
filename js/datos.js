@@ -1,9 +1,6 @@
-// ============================================================
-// DATOS: productos, carrito y pedidos
 // Se guardan en localStorage para que no se pierdan al recargar.
-// ============================================================
 
-// Las categorías (un OBJETO: la clave es el id y el valor tiene nombre y emoji)
+// Las categorías (un objetp: la clave es el id y el valor tiene nombre y emoji)
 const categorias = {
   "bebidas-calientes": { nombre: "Bebidas calientes", emoji: "☕" },
   "bebidas-frias": { nombre: "Bebidas frías", emoji: "🧊" },
@@ -11,7 +8,7 @@ const categorias = {
   "postres-salados": { nombre: "Snacks salados", emoji: "🥪" }
 };
 
-// Los productos que trae el menú la primera vez (un ARRAY de OBJETOS)
+// Los productos que trae el menú la primera vez
 const productosIniciales = [
   { id: 1, nombre: "Americano", categoria: "bebidas-calientes", precio: 3000, descripcion: "", imagen: "img/c1.png" },
   { id: 2, nombre: "Matcha", categoria: "bebidas-calientes", precio: 5000, descripcion: "", imagen: "img/c2.png" },
@@ -55,7 +52,7 @@ const productosIniciales = [
 ];
 
 // Los ids de los productos que se muestran como "recomendados" en el inicio
-const recomendados = [2, 16, 19, 26];
+const recomendados = [36, 16, 19, 26];
 
 
 // Guardar y lee del navegador
