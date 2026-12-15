@@ -22,18 +22,18 @@
         <li><a href="contacto.html">Contacto</a></li>
         <li><a href="gestion.html" class="activo">Gestión</a></li>
       </ul>
-      <button class="boton-carrito" onclick="abrirCarrito()">🛒 Carrito <span id="cantidad-carrito">0</span></button>
+      <button class="boton-carrito" onclick="abrirCarrito()">🛍️ Carrito <span id="cantidad-carrito">0</span></button>
     </nav>
   </header>
 
   <main class="contenedor">
     <div class="encabezado-pagina">
       <h1>Gestión del menú</h1>
-      <p>Agregá, editá o eliminá productos. Los cambios se guardan en este navegador.</p>
+      <p>Agregá, editá o eliminá productos. Los cambios se guardan en la base de datos.</p>
     </div>
 
     <section class="seccion gestion">
-      <!-- Sirve para agregar y para editar -->
+      <!-- Formulario: sirve para agregar y para editar -->
       <form id="form-producto" class="caja" novalidate>
         <h2 id="titulo-form">Nuevo producto</h2>
         <label>Nombre <input type="text" name="nombre" maxlength="40"></label>
@@ -60,7 +60,6 @@
         </div>
         <div class="barra">
           <span id="contador"></span>
-          <button type="button" id="boton-restaurar" class="boton boton-chico boton-rojo">Restaurar menú original</button>
         </div>
         <div class="tabla-caja">
           <table>
@@ -80,7 +79,7 @@
   </main>
 
   <footer class="pie">
-    <p>&copy; 2025 Cafetería Lotus Rosse - Todos los derechos reservados.</p>
+    <p>&copy; 2026 Cafetería Lotus Rosse - Todos los derechos reservados.</p>
   </footer>
 
   <script src="js/datos.js"></script>
