@@ -1,9 +1,3 @@
-// ============================================================
-// CARRITO: panel lateral, cantidades y confirmación del pedido
-// Este archivo se carga en TODAS las páginas.
-// ============================================================
-
-// Se agrega a la página el HTML del panel del carrito y un aviso chiquito
 document.body.insertAdjacentHTML("beforeend", `
   <div id="fondo-carrito" onclick="cerrarCarrito()"></div>
 
@@ -44,14 +38,20 @@ const panelCarrito = document.getElementById("panel-carrito");
 const fondoCarrito = document.getElementById("fondo-carrito");
 const formPedido = document.getElementById("form-pedido");
 
-// ------------------------------------------------------------
-// Abrir y cerrar el panel (se le agrega o quita la clase "abierto")
-// ------------------------------------------------------------
-function abrirCarrito() {
+async function abrirCarrito() {
   document.getElementById("mensaje-pedido").textContent = "";
-  mostrarCarrito();
   panelCarrito.classList.add("abierto");
   fondoCarrito.classList.add("abierto");
+
+  try {
+    await cargarProductos();
+    mostrarCarrito();
+  } catch (error) {
+    document.getElementById("carrito-lista").innerHTML =
+      '<p class="vacio">' + escapar(error.message) + "</p>";
+    document.getElementById("carrito-total").textContent = "";
+    formPedido.hidden = true;
+  }
 }
 
 function cerrarCarrito() {
@@ -59,7 +59,6 @@ function cerrarCarrito() {
   fondoCarrito.classList.remove("abierto");
 }
 
-// Mensaje corto que aparece abajo y se va solo a los 2 segundos
 function mostrarAviso(texto) {
   const aviso = document.getElementById("aviso");
   aviso.textContent = texto;
@@ -69,11 +68,7 @@ function mostrarAviso(texto) {
   }, 2000);
 }
 
-// ------------------------------------------------------------
-// Modificar el carrito
-// ------------------------------------------------------------
 function agregarAlCarrito(id) {
-  // ¿Ya está en el carrito? Entonces solo sumamos 1
   const item = carrito.find(function (i) {
     return i.id === id;
   });
@@ -95,7 +90,6 @@ function cambiarCantidad(id, cambio) {
   });
   item.cantidad = item.cantidad + cambio;
 
-  // Si queda en 0, se saca del carrito
   if (item.cantidad < 1) {
     quitarDelCarrito(id);
     return;
@@ -112,9 +106,6 @@ function quitarDelCarrito(id) {
   mostrarCarrito();
 }
 
-// ------------------------------------------------------------
-// Dibujar el carrito
-// ------------------------------------------------------------
 function actualizarContador() {
   let total = 0;
   carrito.forEach(function (i) {
@@ -124,7 +115,6 @@ function actualizarContador() {
 }
 
 function mostrarCarrito() {
-  // Si un producto se eliminó desde Gestión, lo sacamos del carrito
   carrito = carrito.filter(function (i) {
     return productos.some(function (p) {
       return p.id === i.id;
@@ -166,22 +156,17 @@ function mostrarCarrito() {
   document.getElementById("carrito-total").textContent =
     carrito.length === 0 ? "" : "Total: " + formatearPrecio(total);
 
-  // El formulario solo se ve si hay algo en el carrito
   formPedido.hidden = carrito.length === 0;
   actualizarContador();
 }
 
-// ------------------------------------------------------------
-// Confirmar el pedido (con validación)
-// ------------------------------------------------------------
-formPedido.addEventListener("submit", function (evento) {
+formPedido.addEventListener("submit", async function (evento) {
   evento.preventDefault(); // evita que la página se recargue
 
   const nombre = document.getElementById("pedido-nombre").value.trim();
   const telefono = document.getElementById("pedido-telefono").value.trim();
   const sucursal = document.getElementById("pedido-sucursal").value;
 
-  // VALIDACIÓN: si algo está mal, mostramos el error y no seguimos
   let error = "";
   if (nombre.length < 2) {
     error = "Escribí tu nombre (mínimo 2 letras).";
@@ -198,43 +183,23 @@ formPedido.addEventListener("submit", function (evento) {
     return;
   }
 
-  // Todo bien: armamos el pedido
-  let numero = 1;
-  pedidos.forEach(function (p) {
-    if (p.numero >= numero) {
-      numero = p.numero + 1;
-    }
-  });
-
-  const items = [];
-  let total = 0;
-  carrito.forEach(function (i) {
-    const p = productos.find(function (producto) {
-      return producto.id === i.id;
+  try {
+    const respuesta = await pedir("php/pedidos.php?accion=crear", {
+      nombre: nombre,
+      telefono: telefono,
+      sucursal: sucursal,
+      items: carrito
     });
-    items.push({ nombre: p.nombre, precio: p.precio, cantidad: i.cantidad });
-    total = total + p.precio * i.cantidad;
-  });
 
-  pedidos.unshift({
-    numero: numero,
-    fecha: new Date().toLocaleString("es-AR"),
-    nombre: nombre,
-    telefono: telefono,
-    sucursal: sucursal,
-    items: items,
-    total: total
-  });
-  guardar("pedidos", pedidos);
-
-  // Vaciamos el carrito y avisamos
-  carrito = [];
-  guardar("carrito", carrito);
-  formPedido.reset();
-  mostrarCarrito();
-  document.getElementById("mensaje-pedido").textContent =
-    "¡Gracias, " + nombre + "! Tu pedido #" + numero + " fue recibido. Te esperamos en " + sucursal + ".";
+    carrito = [];
+    guardar("carrito", carrito);
+    formPedido.reset();
+    mostrarCarrito();
+    document.getElementById("mensaje-pedido").textContent =
+      "¡Gracias, " + nombre + "! Tu pedido #" + respuesta.numero + " fue recibido. Te esperamos en " + sucursal + ".";
+  } catch (fallo) {
+    document.getElementById("error-pedido").textContent = fallo.message;
+  }
 });
 
-// Al cargar cada página, mostramos la cantidad en el botón del carrito
 actualizarContador();

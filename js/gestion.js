@@ -1,23 +1,20 @@
-
-// GESTIÓN: agregar, editar y eliminar productos + ver pedidos
-
 const formProducto = document.getElementById("form-producto");
 const tablaProductos = document.getElementById("tabla-productos");
 const listaPedidos = document.getElementById("lista-pedidos");
 
-// null = estamos agregando un producto nuevo
-// un número = estamos editando el producto con ese id
+let pedidos = [];
+
 let idEditando = null;
 
-// Llenamos el <select> de categorías usando el objeto "categorias"
 for (const id in categorias) {
   const opcion = '<option value="' + id + '">' + categorias[id].nombre + "</option>";
   document.getElementById("categoria").insertAdjacentHTML("beforeend", opcion);
   document.getElementById("filtro-gestion").insertAdjacentHTML("beforeend", opcion);
 }
 
-
-// Muestra la tabla de productos (con búsqueda y filtro)
+function mostrarErrorGeneral(error) {
+  document.getElementById("error-producto").textContent = error.message;
+}
 
 function mostrarTabla() {
   const texto = sinTildes(document.getElementById("buscar-gestion").value.trim());
@@ -50,10 +47,12 @@ function mostrarTabla() {
   document.getElementById("contador").textContent = lista.length + " de " + productos.length + " productos";
 }
 
+async function actualizarProductos() {
+  await cargarProductos();
+  mostrarTabla();
+}
 
-// Agregar o editar (el mismo formulario sirve para las dos cosas)
-
-formProducto.addEventListener("submit", function (evento) {
+formProducto.addEventListener("submit", async function (evento) {
   evento.preventDefault();
 
   const nombre = formProducto.nombre.value.trim();
@@ -61,8 +60,6 @@ formProducto.addEventListener("submit", function (evento) {
   const precio = Number(formProducto.precio.value);
   const descripcion = formProducto.descripcion.value.trim();
   const imagen = formProducto.imagen.value.trim();
-
-  // Se revisa una cosa por vez y se muestra el primer error
   let error = "";
   if (nombre.length < 2 || nombre.length > 40) {
     error = "El nombre debe tener entre 2 y 40 caracteres.";
@@ -80,39 +77,33 @@ formProducto.addEventListener("submit", function (evento) {
 
   document.getElementById("error-producto").textContent = error;
   if (error !== "") {
-    return; // no se guarda nada
+    return; 
   }
 
-  if (idEditando === null) {
-    // Creamos un objeto nuevo y lo sumamos al array
-    productos.push({
-      id: nuevoId(),
-      nombre: nombre,
-      categoria: categoria,
-      precio: precio,
-      descripcion: descripcion,
-      imagen: imagen
-    });
-    mostrarAviso("Producto agregado");
-  } else {
-    // Buscamos el producto y le cambiamos los datos
-    const p = productos.find(function (producto) {
-      return producto.id === idEditando;
-    });
-    p.nombre = nombre;
-    p.categoria = categoria;
-    p.precio = precio;
-    p.descripcion = descripcion;
-    p.imagen = imagen;
-    mostrarAviso("Cambios guardados");
-  }
+  const producto = {
+    nombre: nombre,
+    categoria: categoria,
+    precio: precio,
+    descripcion: descripcion,
+    imagen: imagen
+  };
 
-  guardar("productos", productos);
-  cancelarEdicion();
-  mostrarTabla();
+  try {
+    if (idEditando === null) {
+      await pedir("php/productos.php?accion=agregar", producto);
+      mostrarAviso("Producto agregado");
+    } else {
+      producto.id = idEditando;
+      await pedir("php/productos.php?accion=editar", producto);
+      mostrarAviso("Cambios guardados");
+    }
+    cancelarEdicion();
+    await actualizarProductos();
+  } catch (fallo) {
+    mostrarErrorGeneral(fallo);
+  }
 });
 
-// Esto es por si hay otro producto con el mismo nombre en la misma categoría
 function nombreRepetido(nombre, categoria) {
   return productos.some(function (p) {
     return p.id !== idEditando &&
@@ -120,20 +111,6 @@ function nombreRepetido(nombre, categoria) {
            sinTildes(p.nombre) === sinTildes(nombre);
   });
 }
-
-// El id nuevo es el más grande que existe + 1
-function nuevoId() {
-  let mayor = 0;
-  productos.forEach(function (p) {
-    if (p.id > mayor) {
-      mayor = p.id;
-    }
-  });
-  return mayor + 1;
-}
-
-
-// Pasa los datos del producto al formulario
 
 function editarProducto(id) {
   const p = productos.find(function (producto) {
@@ -154,7 +131,6 @@ function editarProducto(id) {
   formProducto.scrollIntoView({ behavior: "smooth" });
 }
 
-// Vuelve el formulario al modo "agregar"
 function cancelarEdicion() {
   idEditando = null;
   formProducto.reset();
@@ -164,37 +140,24 @@ function cancelarEdicion() {
   document.getElementById("error-producto").textContent = "";
 }
 
-
-// Eliminar
-
-function eliminarProducto(id) {
+async function eliminarProducto(id) {
   const p = productos.find(function (producto) {
     return producto.id === id;
   });
 
   if (confirm("¿Eliminar " + p.nombre + " del menú?")) {
-    productos = productos.filter(function (producto) {
-      return producto.id !== id;
-    });
-    guardar("productos", productos);
-    if (idEditando === id) {
-      cancelarEdicion();
+    try {
+      await pedir("php/productos.php?accion=eliminar", { id: id });
+      if (idEditando === id) {
+        cancelarEdicion();
+      }
+      await actualizarProductos();
+      mostrarAviso("Producto eliminado");
+    } catch (fallo) {
+      mostrarErrorGeneral(fallo);
     }
-    mostrarTabla();
   }
 }
-
-function restaurarMenu() {
-  if (confirm("Se borran tus cambios y vuelve el menú original. ¿Seguro?")) {
-    productos = copiar(productosIniciales);
-    guardar("productos", productos);
-    cancelarEdicion();
-    mostrarTabla();
-  }
-}
-
-
-// Se muestran los pedidos que se hicieron desde el carrito
 
 function mostrarPedidos() {
   let html = "";
@@ -217,28 +180,40 @@ function mostrarPedidos() {
   });
 
   if (pedidos.length === 0) {
-    html = '<p class="vacio">Todavía no hay pedidos. Cuando alguien confirme una compra, aparece acá.</p>';
+    html = '<p class="vacio">Todavía no hay pedidos.</p>';
   }
   listaPedidos.innerHTML = html;
 }
 
-function eliminarPedido(numero) {
-  if (confirm("¿Eliminar el pedido #" + numero + "?")) {
-    pedidos = pedidos.filter(function (pedido) {
-      return pedido.numero !== numero;
-    });
-    guardar("pedidos", pedidos);
-    mostrarPedidos();
-  }
+async function actualizarPedidos() {
+  pedidos = await pedir("php/pedidos.php?accion=listar");
+  mostrarPedidos();
 }
 
-
-// EVENTOS y arranque
+async function eliminarPedido(numero) {
+  if (confirm("¿Eliminar el pedido #" + numero + "?")) {
+    try {
+      await pedir("php/pedidos.php?accion=eliminar", { numero: numero });
+      await actualizarPedidos();
+    } catch (fallo) {
+      mostrarErrorGeneral(fallo);
+    }
+  }
+}
 
 document.getElementById("buscar-gestion").addEventListener("input", mostrarTabla);
 document.getElementById("filtro-gestion").addEventListener("change", mostrarTabla);
 document.getElementById("boton-cancelar").addEventListener("click", cancelarEdicion);
-document.getElementById("boton-restaurar").addEventListener("click", restaurarMenu);
 
-mostrarTabla();
-mostrarPedidos();
+async function iniciar() {
+  try {
+    await actualizarProductos();
+    await actualizarPedidos();
+  } catch (error) {
+    mostrarErrorGeneral(error);
+    tablaProductos.innerHTML = '<tr><td colspan="4">No se pudieron cargar los productos.</td></tr>';
+    listaPedidos.innerHTML = '<p class="vacio">No se pudieron cargar los pedidos.</p>';
+  }
+}
+
+iniciar();

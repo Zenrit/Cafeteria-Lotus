@@ -1,7 +1,3 @@
-
-// Revisa los datos antes de enviar el formulario
-
-
 const formContacto = document.getElementById("form-contacto");
 
 formContacto.addEventListener("submit", function (evento) {
@@ -20,6 +16,6 @@ formContacto.addEventListener("submit", function (evento) {
 
   document.getElementById("error-contacto").textContent = error;
   if (error !== "") {
-    evento.preventDefault(); // frena el envio si hay un error
+    evento.preventDefault();
   }
 });
